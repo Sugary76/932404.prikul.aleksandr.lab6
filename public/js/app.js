@@ -5,7 +5,7 @@ function updateNet() {
   if (!net) return;
 
   const online = navigator.onLine;
-  net.textContent = online ? 'онлайн' : 'офлайн';
+  net.textContent = online ? 'онлайн' : 'офлайн — работаем из кэша';
   net.className = 'badge ' + (online ? 'ok' : 'warn');
 }
 
@@ -29,12 +29,10 @@ if (form) {
     $('url').textContent = url;
 
     try {
-      const res = await fetch(url, {
-        headers: { Accept: 'application/json' }
-      });
-
+      const res = await fetch(url, { headers: { Accept: 'application/json' } });
       const data = await res.json();
-      render(data);
+      const offline = res.headers.get('X-Source') === 'offline';
+      render(data, offline);
     } catch (err) {
       render({
         result: null,
@@ -45,7 +43,7 @@ if (form) {
   });
 }
 
-function render(data) {
+function render(data, offline = false) {
   const errBox = $('error');
   const resBox = $('result');
   const exprBox = $('expression');
@@ -59,7 +57,8 @@ function render(data) {
     errBox.hidden = false;
   } else {
     resBox.textContent = data.result;
-    exprBox.textContent = `${data.expression} = ${data.result}`;
+    exprBox.textContent = `${data.expression} = ${data.result}` +
+      (offline ? '  (посчитано офлайн в Service Worker)' : '');
     errBox.hidden = true;
   }
 }

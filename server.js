@@ -40,7 +40,12 @@ app.get('/about', (req, res) => {
 
 app.use(express.static(PUBLIC_DIR, {
   index: false,
-  extensions: ['html']
+  extensions: ['html'],
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('sw.js')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  }
 }));
 
 app.use((req, res) => {
