@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О проекте - Калькулятор</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>О проекте</h1>
+    <nav>
+      <a href="/">Главная</a>
+      <a href="/about">О проекте</a>
+    </nav>
+  </header>
+
+  <main class="card">
+    <p><b>ФИО:</b> Прикуль Александр Сергеевич</p>
+    <p><b>Группа:</b> 932404</p>
+    <p><b>Лабораторная №6.</b> Вариант 5 - Калькулятор</p>
+
+    <h3>Маршруты сервера</h3>
+    <ul>
+      <li><code>GET /</code> - главная страница</li>
+      <li><code>GET /about</code> - страница о проекте</li>
+      <li><code>GET /api/status</code> - состояние сервера</li>
+      <li><code>GET /api/calc?a&amp;b&amp;op</code> - расчёт через query</li>
+      <li><code>GET /api/calc/:op?a&amp;b</code> - операция в пути</li>
+    </ul>
+
+    <p class="muted">Стек: Node.js, Express, HTML, CSS, JavaScript.</p>
+  </main>
+
+  <footer class="muted">Страница отдаётся сервером Express</footer>
+</body>
+</html>
