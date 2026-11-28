@@ -86,7 +86,7 @@ GET /api/calc?a=10&b=0&op=/ → 400
 
 ## PWA и офлайн
 manifest.json — имя, иконки 192/512 (в т.ч. maskable), цвета, standalone.
-sw.js — кэш calc-pwa-v2:
+sw.js — кэш calc-pwa-v1:
 install — кэширует оболочку приложения;
 activate — удаляет старые кэши;
 fetch — HTML: network-first, статика: cache-first, /api/calc: сеть, а при офлайне — локальный расчёт тем же модулем calc-core.js.
