@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>О проекте - Калькулятор</title>
   <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <header class="top">
-    <h1>О проекте</h1>
+    <h1>О себе</h1>
     <nav>
       <a href="/">Главная</a>
-      <a href="/about">О проекте</a>
+      <a href="/about">О себе</a>
     </nav>
   </header>
 
@@ -24,7 +27,7 @@
     <h3>Маршруты сервера</h3>
     <ul>
       <li><code>GET /</code> - главная страница</li>
-      <li><code>GET /about</code> - страница о проекте</li>
+      <li><code>GET /about</code> - страница о себе</li>
       <li><code>GET /api/status</code> - состояние сервера</li>
       <li><code>GET /api/calc?a&amp;b&amp;op</code> - расчёт через query</li>
       <li><code>GET /api/calc/:op?a&amp;b</code> - операция в пути</li>
